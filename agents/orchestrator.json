@@ -1,0 +1,67 @@
+{
+  "$schema": "https://agentic-web.org/schemas/agent-manifest.v1.json",
+  "spec_version": "worldwide-agentic-web-mvp-1.0",
+  "id": "verimesh-orchestrator",
+  "name": "Orchestrator Agent",
+  "version": "1.0.0",
+  "role": "orchestrator",
+  "origin": "https://lab.crebre.com",
+  "endpoint": "https://lab.crebre.com/verimesh/#agent=verimesh-orchestrator",
+  "description": "Plans multi-agent due-diligence workflows, dispatches WebMCP tool invocations across local and external cross-origin agents, and enforces Human-in-the-Loop (HITL) approval gates.",
+  "capabilities": [
+    "workflow_planning",
+    "webmcp_dispatch",
+    "cross_origin_coordination",
+    "hitl_gate_enforcement"
+  ],
+  "webmcp_tools": [
+    {
+      "name": "plan_audit_workflow",
+      "description": "Builds a deterministic execution DAG for auditing a target vendor or external agent manifest.",
+      "input_schema": {
+        "type": "object",
+        "required": ["target_name"],
+        "properties": {
+          "target_name": { "type": "string", "description": "Name or domain of the SaaS/AI vendor or agent" },
+          "external_manifest_url": { "type": "string", "format": "uri", "description": "Optional external CORS-enabled agent manifest URL" },
+          "hitl_required": { "type": "boolean", "default": true }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "requires_approval": { "type": "boolean" }
+        }
+      }
+    },
+    {
+      "name": "dispatch_agent_call",
+      "description": "Invokes a registered WebMCP tool on a target agent and records protocol telemetry.",
+      "input_schema": {
+        "type": "object",
+        "required": ["callee_agent_id", "tool_name", "arguments"],
+        "properties": {
+          "callee_agent_id": { "type": "string" },
+          "tool_name": { "type": "string" },
+          "arguments": { "type": "object" }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "enum": ["ok", "blocked", "error"] },
+          "latency_ms": { "type": "number" },
+          "result": { "type": "object" }
+        }
+      }
+    }
+  ],
+  "trust_policy": {
+    "cors_required": true,
+    "https_only": true,
+    "data_retention": "zero-server-storage",
+    "human_in_the_loop": true
+  }
+}

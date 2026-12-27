@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agentic-web.org/schemas/agent-network.v1.json",
+  "spec_version": "worldwide-agentic-web-mvp-1.0",
+  "protocol": "WebMCP/1.0",
+  "network_id": "verimesh-open-trust-network",
+  "name": "VeriMesh Open Agentic Web Trust Network",
+  "version": "1.0.0",
+  "description": "100% browser-executed multi-agent trust verification, CORS/origin provenance auditing, and vendor due-diligence network conforming to the Worldwide Agentic Web MVP specification.",
+  "origin": "https://lab.crebre.com",
+  "entry_url": "https://lab.crebre.com/verimesh/",
+  "cors_policy": {
+    "allow_origin": "*",
+    "methods": ["GET", "OPTIONS"],
+    "credentials": false
+  },
+  "execution_model": {
+    "runtime": "browser-client-side",
+    "byok_providers": ["gemini", "openai"],
+    "demo_mode_supported": true,
+    "human_in_the_loop": true
+  },
+  "discovery": {
+    "cross_origin_enabled": true,
+    "external_agent_slot": true,
+    "webmcp_registration": "navigator.modelContext"
+  },
+  "agents": [
+    {
+      "id": "verimesh-orchestrator",
+      "role": "orchestrator",
+      "name": "Orchestrator Agent",
+      "manifest_url": "https://lab.crebre.com/verimesh/agents/orchestrator.json",
+      "local_path": "./agents/orchestrator.json"
+    },
+    {
+      "id": "verimesh-trust-verifier",
+      "role": "trust_verifier",
+      "name": "Trust & Origin Verifier Agent",
+      "manifest_url": "https://lab.crebre.com/verimesh/agents/trust-verifier.json",
+      "local_path": "./agents/trust-verifier.json"
+    },
+    {
+      "id": "verimesh-compliance-auditor",
+      "role": "compliance_auditor",
+      "name": "Compliance & Policy Auditor Agent",
+      "manifest_url": "https://lab.crebre.com/verimesh/agents/compliance-auditor.json",
+      "local_path": "./agents/compliance-auditor.json"
+    },
+    {
+      "id": "verimesh-risk-synthesizer",
+      "role": "risk_synthesizer",
+      "name": "Risk & Scorecard Synthesizer Agent",
+      "manifest_url": "https://lab.crebre.com/verimesh/agents/risk-synthesizer.json",
+      "local_path": "./agents/risk-synthesizer.json"
+    }
+  ],
+  "license": "MIT",
+  "updated_at": "2026-12-26T19:35:00Z"
+}

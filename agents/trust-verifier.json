@@ -1,0 +1,72 @@
+{
+  "$schema": "https://agentic-web.org/schemas/agent-manifest.v1.json",
+  "spec_version": "worldwide-agentic-web-mvp-1.0",
+  "id": "verimesh-trust-verifier",
+  "name": "Trust & Origin Verifier Agent",
+  "version": "1.0.0",
+  "role": "trust_verifier",
+  "origin": "https://lab.crebre.com",
+  "endpoint": "https://lab.crebre.com/verimesh/#agent=verimesh-trust-verifier",
+  "description": "Performs live browser cross-origin fetch() discovery, validates Worldwide Agentic Web JSON manifest schemas, inspects HTTPS/origin and CORS posture, and computes a weighted 0-100 Trust Score.",
+  "capabilities": [
+    "cross_origin_fetch",
+    "manifest_schema_validation",
+    "cors_header_inspection",
+    "trust_scoring"
+  ],
+  "webmcp_tools": [
+    {
+      "name": "verify_agent_manifest",
+      "description": "Fetches and validates an agent manifest JSON over CORS and returns a 0-100 Trust Score with dimension breakdown.",
+      "input_schema": {
+        "type": "object",
+        "required": ["manifest_url"],
+        "properties": {
+          "manifest_url": { "type": "string", "format": "uri" }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "valid": { "type": "boolean" },
+          "trust_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "breakdown": {
+            "type": "object",
+            "properties": {
+              "schema": { "type": "integer" },
+              "origin_https": { "type": "integer" },
+              "capabilities": { "type": "integer" },
+              "trust_policy": { "type": "integer" }
+            }
+          },
+          "diagnostics": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    {
+      "name": "inspect_cors_origin",
+      "description": "Inspects origin provenance, transport security, and CORS accessibility for a target agent endpoint.",
+      "input_schema": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "origin": { "type": "string" },
+          "https": { "type": "boolean" },
+          "cors_accessible": { "type": "boolean" }
+        }
+      }
+    }
+  ],
+  "trust_policy": {
+    "cors_required": true,
+    "https_only": true,
+    "data_retention": "zero-server-storage",
+    "human_in_the_loop": false
+  }
+}

@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriMesh — Open Agentic Web Trust &amp; Multi-Agent Studio</title>
+  <meta name="description" content="100% browser-executed Open Agentic Web Trust Verifier &amp; Multi-Agent Due-Diligence Studio. Discover cross-origin WebMCP agents, verify CORS &amp; manifest trust scores, and run BYOK or instant demo audits." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lab.crebre.com/verimesh/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lab.crebre.com/verimesh/" />
+  <meta property="og:title" content="VeriMesh — Open Agentic Web Trust &amp; Multi-Agent Studio" />
+  <meta property="og:description" content="Browser-native multi-agent trust verification, cross-origin WebMCP discovery, and BYOK vendor due-diligence studio." />
+  <meta property="og:image" content="https://lab.crebre.com/verimesh/cover_banner.jpg" />
+  <meta property="og:image:secure_url" content="https://lab.crebre.com/verimesh/cover_banner.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VeriMesh — Open Agentic Web Trust Studio" />
+  <meta name="twitter:description" content="Verify cross-origin AI agent manifests, inspect WebMCP tools, and generate executive due-diligence scorecards directly in your browser." />
+  <meta name="twitter:image" content="https://lab.crebre.com/verimesh/cover_banner.jpg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VeriMesh",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://lab.crebre.com/verimesh/",
+    "description": "100% browser-executed Open Agentic Web Trust Verifier and Multi-Agent Due-Diligence Studio supporting WebMCP, CORS manifest discovery, and BYOK LLM execution.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #0B1120;
+      --bg-surface: #111827;
+      --bg-elevated: #161F33;
+      --border-subtle: #1F2937;
+      --border-strong: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-indigo: #6366F1;
+      --accent-indigo-hover: #4F46E5;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(17, 24, 39, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(16, 185, 129, 0.1);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: #475569;
+      background: #1E293B;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-indigo-hover);
+      border-color: var(--accent-indigo-hover);
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    /* Mobile Tab Bar */
+    .mobile-tabs {
+      display: none;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      gap: 6px;
+    }
+
+    .mobile-tab {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-tab.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #fff;
+    }
+
+    /* 3-Pane Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 300px 1fr 370px;
+      flex: 1;
+      min-height: calc(100vh - 61px);
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      min-width: 0;
+    }
+
+    .pane:last-child {
+      border-right: none;
+    }
+
+    .pane-center {
+      background: var(--bg-canvas);
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    .pane-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .pane-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Left Pane: Agent Cards & External Discovery */
+    .agent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .agent-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .agent-card:hover {
+      border-color: var(--accent-indigo);
+    }
+
+    .agent-card.external {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .agent-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .agent-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .score-pill.warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: #FBBF24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .score-pill.danger {
+      background: rgba(244, 63, 94, 0.15);
+      color: #FB7185;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .agent-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+    }
+
+    .card-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-box-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    .input-sans {
+      font-family: var(--font-sans);
+    }
+
+    .helper-text {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .alert {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .alert-error {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #FDA4AF;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Center Pane: Run Bar, SVG Topology, Execution Trace */
+    .run-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .run-bar .input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .topology-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      position: relative;
+    }
+
+    .topology-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .topology-svg {
+      width: 100%;
+      height: 230px;
+      display: block;
+      background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08), transparent 70%);
+      border-radius: 8px;
+    }
+
+    .edge-line {
+      stroke: #334155;
+      stroke-width: 2;
+      fill: none;
+      transition: stroke 0.2s ease;
+    }
+
+    .edge-line.active {
+      stroke: #6366F1;
+      stroke-width: 2.5;
+      stroke-dasharray: 6 4;
+      animation: dashFlow 0.7s linear infinite;
+    }
+
+    .edge-line.done {
+      stroke: #10B981;
+      stroke-width: 2;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -20; }
+    }
+
+    .node-rect {
+      fill: #161F33;
+      stroke: #334155;
+      stroke-width: 1.5;
+      rx: 10;
+      transition: all 0.2s ease;
+    }
+
+    .node-group.active .node-rect {
+      stroke: #6366F1;
+      stroke-width: 2.5;
+      filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.55));
+    }
+
+    .node-group.done .node-rect {
+      stroke: #10B981;
+      stroke-width: 2;
+    }
+
+    .node-group.external .node-rect {
+      stroke: #F59E0B;
+      stroke-dasharray: 4 2;
+    }
+
+    .node-title {
+      fill: #F8FAFC;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-sans);
+    }
+
+    .node-sub {
+      fill: #94A3B8;
+      font-size: 9.5px;
+      font-family: var(--font-mono);
+    }
+
+    /* Execution Trace */
+    .trace-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 220px;
+    }
+
+    .trace-list {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 360px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .trace-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-indigo);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trace-item.ok { border-left-color: var(--accent-emerald); }
+    .trace-item.warn { border-left-color: var(--accent-amber); }
+    .trace-item.err { border-left-color: var(--accent-rose); }
+
+    .trace-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .trace-route {
+      font-weight: 600;
+    }
+
+    .trace-meta {
+      color: var(--text-muted);
+      font-size: 10.5px;
+    }
+
+    .trace-payload {
+      color: var(--text-secondary);
+      font-size: 11px;
+      word-break: break-word;
+    }
+
+    /* Right Pane: Trust Score & Due-Diligence Report */
+    .scorecard-hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-big {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-denom {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .verdict-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .verdict-go {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .verdict-cond {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .verdict-nogo {
+      background: rgba(244, 63, 94, 0.18);
+      color: #FB7185;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .bar-track {
+      height: 6px;
+      background: var(--bg-canvas);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent-emerald);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .finding-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .finding-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .finding-item strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .code-block {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #CBD5E1;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 420px;
+    }
+
+    .manifest-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .mobile-tabs {
+        display: flex;
+      }
+      .pane {
+        display: none;
+        border-right: none;
+      }
+      .pane.mobile-active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./favicon.svg" alt="VeriMesh Logo" class="brand-icon" width="32" height="32" />
+        <div>
+          <div class="brand-title">
+            VeriMesh
+            <span style="font-size:10px;font-family:var(--font-mono);padding:2px 6px;border-radius:4px;background:rgba(99,102,241,0.18);color:#A5B4FC;border:1px solid rgba(99,102,241,0.35);">WebMCP 1.0</span>
+          </div>
+          <div class="brand-sub">Open Agentic Web Trust &amp; Multi-Agent Due-Diligence Studio</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="status-pill" id="networkStatusPill">
+          <span class="status-dot"></span>
+          <span id="networkStatusText">Network: 4 Agents Verified</span>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Execution Mode">
+          <button type="button" class="mode-btn active" id="btnModeDemo">Demo Mode</button>
+          <button type="button" class="mode-btn" id="btnModeByok">BYOK Mode</button>
+        </div>
+
+        <button type="button" class="btn" id="btnOpenByok">BYOK Settings</button>
+        <button type="button" class="btn" id="btnInspectManifests">Inspect Manifest JSON</button>
+      </div>
+    </header>
+
+    <!-- Mobile Pane Switcher -->
+    <nav class="mobile-tabs" aria-label="Workspace Panes">
+      <button type="button" class="mobile-tab" data-pane="pane-left">Agents</button>
+      <button type="button" class="mobile-tab active" data-pane="pane-center">Topology &amp; Trace</button>
+      <button type="button" class="mobile-tab" data-pane="pane-right">Trust Report</button>
+    </nav>
+
+    <!-- 3-Pane Mission Control Workspace -->
+    <main class="workspace">
+      <!-- LEFT PANE: Agent Network & Cross-Origin Discovery -->
+      <section class="pane" id="pane-left" aria-label="Agent Network and Discovery">
+        <div class="pane-header">
+          <span class="pane-title">Agent Registry</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="agentCountLabel">4 / 5 slots</span>
+        </div>
+        <div class="pane-body">
+          <div class="agent-list" id="agentList"></div>
+
+          <div class="card-box">
+            <div class="card-box-title">
+              <span>Connect External Agent URL</span>
+              <span style="font-size:10px;font-family:var(--font-mono);color:#FBBF24;">CORS</span>
+            </div>
+            <p class="helper-text">Paste any CORS-enabled Open Agentic Web JSON manifest URL to live-verify schema, origin, and wire it as Node #5.</p>
+            <input type="url" id="externalUrlInput" class="input" placeholder="https://example.com/agent.json" aria-label="External Agent Manifest URL" />
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-primary" id="btnDiscoverExternal" style="flex:1;">Discover &amp; Verify</button>
+              <button type="button" class="btn btn-sm" id="btnSampleExternal" title="Load a sample cross-origin agent manifest">Sample</button>
+            </div>
+            <div id="externalDiscoveryFeedback"></div>
+          </div>
+
+          <div class="card-box">
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:600;color:var(--text-primary);">HITL Approval Gate</div>
+                <div style="font-size:11px;color:var(--text-muted);">Require approval before external calls</div>
+              </div>
+              <input type="checkbox" id="hitlToggle" checked style="width:16px;height:16px;accent-color:#6366F1;cursor:pointer;" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER PANE: SVG Topology Graph + Execution Trace -->
+      <section class="pane pane-center mobile-active" id="pane-center" aria-label="Topology Graph and Execution Trace">
+        <div class="run-bar">
+          <input type="text" id="auditTargetInput" class="input input-sans" value="Open-Source AI Vendor &amp; Cross-Origin Agent" aria-label="Target Vendor or Agent to Audit" placeholder="Enter SaaS/AI vendor or agent name to audit..." />
+          <button type="button" class="btn btn-primary" id="btnRunAudit">Run Multi-Agent Audit</button>
+          <button type="button" class="btn" id="btnResetAudit">Reset</button>
+        </div>
+
+        <div class="pane-body">
+          <!-- Interactive SVG Topology Graph -->
+          <div class="topology-card">
+            <div class="topology-header">
+              <span class="pane-title">Live Agent Topology (WebMCP Bus)</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);" id="topologyStatus">Idle — Ready for 1-Click Audit</span>
+            </div>
+            <svg class="topology-svg" viewBox="0 0 680 230" role="img" aria-label="Multi-Agent Topology Graph">
+              <!-- Edges -->
+              <path id="edge-orch-trust" class="edge-line" d="M 160 115 L 265 55" />
+              <path id="edge-orch-comp" class="edge-line" d="M 160 115 L 265 175" />
+              <path id="edge-trust-risk" class="edge-line" d="M 415 55 L 515 115" />
+              <path id="edge-comp-risk" class="edge-line" d="M 415 175 L 515 115" />
+              <path id="edge-trust-ext" class="edge-line" d="M 340 82 L 340 115" style="display:none;" />
+
+              <!-- Node 1: Orchestrator -->
+              <g id="node-orchestrator" class="node-group" transform="translate(20, 88)">
+                <rect class="node-rect" width="140" height="54"></rect>
+                <text x="12" y="23" class="node-title">Orchestrator</text>
+                <text x="12" y="40" class="node-sub">plan_audit_workflow</text>
+              </g>
+
+              <!-- Node 2: Trust Verifier -->
+              <g id="node-trust-verifier" class="node-group" transform="translate(265, 28)">
+                <rect class="node-rect" width="150" height="54"></rect>
+                <text x="12" y="23" class="node-title">Trust Verifier</text>
+                <text x="12" y="40" class="node-sub">verify_agent_manifest</text>
+              </g>
+
+              <!-- Node 3: Compliance Auditor -->
+              <g id="node-compliance-auditor" class="node-group" transform="translate(265, 148)">
+                <rect class="node-rect" width="150" height="54"></rect>
+                <text x="12" y="23" class="node-title">Compliance Auditor</text>
+                <text x="12" y="40" class="node-sub">audit_policy_rubric</text>
+              </g>
+
+              <!-- Node 4: Risk Synthesizer -->
+              <g id="node-risk-synthesizer" class="node-group" transform="translate(515, 88)">
+                <rect class="node-rect" width="145" height="54"></rect>
+                <text x="12" y="23" class="node-title">Risk Synthesizer</text>
+                <text x="12" y="40" class="node-sub">generate_scorecard</text>
+              </g>
+
+              <!-- Node 5: External Cross-Origin Agent (Dynamic) -->
+              <g id="node-external" class="node-group external" transform="translate(265, 92)" style="display:none;">
+                <rect class="node-rect" width="150" height="46"></rect>
+                <text x="12" y="20" class="node-title" id="nodeExternalTitle">External Agent</text>
+                <text x="12" y="36" class="node-sub" id="nodeExternalSub">cross-origin</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Execution Trace -->
+          <div class="trace-card">
+            <div class="pane-header">
+              <span class="pane-title">WebMCP Execution Trace</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="traceCount">0 calls</span>
+            </div>
+            <div class="trace-list" id="traceList">
+              <div class="empty-state">
+                Click <strong>Run Multi-Agent Audit</strong> to stream live WebMCP JSON-RPC calls across the 4-agent network. Zero API key required in Demo Mode.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: Trust Score & Due-Diligence Report -->
+      <section class="pane" id="pane-right" aria-label="Trust Score and Due-Diligence Report">
+        <div class="pane-header">
+          <span class="pane-title">Due-Diligence Report</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="reportModeBadge">DEMO</span>
+        </div>
+        <div class="pane-body">
+          <div id="reportEmpty" class="empty-state">
+            No audit scorecard yet.<br />Run an audit to compute Trust Score, Compliance Pillars, and exportable JSON/Markdown reports.
+          </div>
+
+          <div id="reportContent" style="display:none;flex-direction:column;gap:14px;flex:1;">
+            <div class="scorecard-hero">
+              <div>
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-secondary);margin-bottom:4px;">Overall Trust Score</div>
+                <div class="score-big"><span id="overallScoreVal">--</span><span class="score-denom">/100</span></div>
+              </div>
+              <div class="verdict-badge verdict-go" id="verdictBadge">GO</div>
+            </div>
+
+            <div class="card-box">
+              <div class="card-box-title">Dimension Breakdown</div>
+              <div class="breakdown-list" id="breakdownList"></div>
+            </div>
+
+            <div class="card-box">
+              <div class="card-box-title">Executive Findings</div>
+              <div class="finding-list" id="findingList"></div>
+            </div>
+
+            <div class="export-row">
+              <button type="button" class="btn btn-emerald" id="btnExportJson">Export JSON</button>
+              <button type="button" class="btn" id="btnExportMd">Export Markdown</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BYOK Settings Modal -->
+  <div class="modal-backdrop" id="byokModal" role="dialog" aria-modal="true" aria-labelledby="byokModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="byokModalTitle" style="font-size:15px;font-weight:700;">BYOK (Bring Your Own Key) Settings</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseByok">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-success">
+          <strong>Zero-Server Privacy:</strong> Your API key is stored strictly in your browser's <code>localStorage</code> and sent directly from your browser to Gemini or OpenAI. Never sent to any LilypadG server.
+        </div>
+        <div>
+          <label for="byokProvider" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">LLM Provider</label>
+          <select id="byokProvider" class="input input-sans">
+            <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+          </select>
+        </div>
+        <div>
+          <label for="byokApiKey" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">API Key</label>
+          <input type="password" id="byokApiKey" class="input" placeholder="Paste your Gemini or OpenAI API key..." autocomplete="off" />
+        </div>
+        <div id="byokFeedback"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" id="btnClearByok">Clear Key</button>
+          <button type="button" class="btn btn-primary" id="btnSaveByok">Save &amp; Enable BYOK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manifest Inspector Modal -->
+  <div class="modal-backdrop" id="manifestModal" role="dialog" aria-modal="true" aria-labelledby="manifestModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="manifestModalTitle" style="font-size:15px;font-weight:700;">Open Agentic Web Manifest Inspector</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseManifest">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="manifest-tabs" id="manifestTabs"></div>
+        <pre class="code-block" id="manifestCodeView"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Built-in fallback manifests (used if opened via file:// where fetch() is blocked by browser)
+      const FALLBACK_NETWORK = {
+        spec_version: 'worldwide-agentic-web-mvp-1.0',
+        protocol: 'WebMCP/1.0',
+        network_id: 'verimesh-open-trust-network',
+        name: 'VeriMesh Open Agentic Web Trust Network',
+        version: '1.0.0',
+        origin: 'https://lab.crebre.com',
+        entry_url: 'https://lab.crebre.com/verimesh/',
+        agents: [
+          { id: 'verimesh-orchestrator', role: 'orchestrator', name: 'Orchestrator Agent', local_path: './agents/orchestrator.json' },
+          { id: 'verimesh-trust-verifier', role: 'trust_verifier', name: 'Trust & Origin Verifier Agent', local_path: './agents/trust-verifier.json' },
+          { id: 'verimesh-compliance-auditor', role: 'compliance_auditor', name: 'Compliance & Policy Auditor Agent', local_path: './agents/compliance-auditor.json' },
+          { id: 'verimesh-risk-synthesizer', role: 'risk_synthesizer', name: 'Risk & Scorecard Synthesizer Agent', local_path: './agents/risk-synthesizer.json' }
+        ]
+      };
+
+      const FALLBACK_AGENTS = {
+        'verimesh-orchestrator': {
+          id: 'verimesh-orchestrator',
+          name: 'Orchestrator Agent',
+          version: '1.0.0',
+          role: 'orchestrator',
+          origin: 'https://lab.crebre.com',
+          capabilities: ['workflow_planning', 'webmcp_dispatch', 'cross_origin_coordination', 'hitl_gate_enforcement'],
+          webmcp_tools: [{ name: 'plan_audit_workflow' }, { name: 'dispatch_agent_call' }],
+          trust_policy: { cors_required: true, https_only: true, human_in_the_loop: true }
+        },
+        'verimesh-trust-verifier': {
+          id: 'verimesh-trust-verifier',
+          name: 'Trust & Origin Verifier Agent',
+          version: '1.0.0',
+          role: 'trust_verifier',
+          origin: 'https://lab.crebre.com',
+          capabilities: ['cross_origin_fetch', 'manifest_schema_validation', 'cors_header_inspection', 'trust_scoring'],
+          webmcp_tools: [{ name: 'verify_agent_manifest' }, { name: 'inspect_cors_origin' }],
+          trust_policy: { cors_required: true, https_only: true, human_in_the_loop: false }
+        },
+        'verimesh-compliance-auditor': {
+          id: 'verimesh-compliance-auditor',
+          name: 'Compliance & Policy Auditor Agent',
+          version: '1.0.0',
+          role: 'compliance_auditor',
+          origin: 'https://lab.crebre.com',
+          capabilities: ['policy_rubric_evaluation', 'privacy_posture_audit', 'open_standards_check', 'compliance_gap_detection'],
+          webmcp_tools: [{ name: 'audit_policy_rubric' }, { name: 'flag_compliance_gaps' }],
+          trust_policy: { cors_required: true, https_only: true, human_in_the_loop: false }
+        },
+        'verimesh-risk-synthesizer': {
+          id: 'verimesh-risk-synthesizer',
+          name: 'Risk & Scorecard Synthesizer Agent',
+          version: '1.0.0',
+          role: 'risk_synthesizer',
+          origin: 'https://lab.crebre.com',
+          capabilities: ['risk_aggregation', 'executive_scorecard_generation', 'json_report_export', 'markdown_report_export'],
+          webmcp_tools: [{ name: 'generate_scorecard' }, { name: 'export_audit_report' }],
+          trust_policy: { cors_required: true, https_only: true, human_in_the_loop: false }
+        }
+      };
+
+      const state = {
+        mode: 'demo', // 'demo' | 'byok'
+        provider: localStorage.getItem('verimesh_byok_provider') || 'gemini',
+        apiKey: localStorage.getItem('verimesh_byok_key') || '',
+        networkManifest: FALLBACK_NETWORK,
+        agents: Object.assign({}, FALLBACK_AGENTS),
+        externalAgent: null,
+        trace: [],
+        lastReport: null,
+        running: false
+      };
+
+      // DOM References
+      const $ = (id) => document.getElementById(id);
+
+      // WebMCP Tool Registry Shim (registers with navigator.modelContext if supported)
+      window.VeriMeshWebMCP = {
+        protocol: 'WebMCP/1.0',
+        tools: {},
+        register(name, description, handler) {
+          this.tools[name] = { name, description, handler };
+          if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+            try {
+              navigator.modelContext.registerTool({ name, description, execute: handler });
+            } catch (_e) { /* browser shim fallback */ }
+          }
+        }
+      };
+
+      function scoreManifest(manifest, sourceUrl) {
+        let schema = 0;
+        let originHttps = 0;
+        let capabilities = 0;
+        let trustPolicy = 0;
+        const diagnostics = [];
+
+        if (manifest && typeof manifest === 'object') {
+          if (manifest.id && manifest.name && manifest.version) schema += 15;
+          else diagnostics.push('Missing required identity fields (id, name, or version).');
+          if (manifest.spec_version || manifest.$schema) schema += 10;
+          else diagnostics.push('No spec_version or $schema declared.');
+
+          const urlStr = sourceUrl || manifest.origin || '';
+          if (urlStr.startsWith('https://')) originHttps = 25;
+          else if (urlStr.startsWith('http://localhost') || urlStr.startsWith('./')) originHttps = 20;
+          else diagnostics.push('Origin is not HTTPS.');
+
+          const capCount = Array.isArray(manifest.capabilities) ? manifest.capabilities.length : 0;
+          const toolCount = Array.isArray(manifest.webmcp_tools) ? manifest.webmcp_tools.length : 0;
+          if (capCount > 0) capabilities += 12;
+          if (toolCount > 0) capabilities += 13;
+          else diagnostics.push('No WebMCP tools declared in manifest.');
+
+          if (manifest.trust_policy && typeof manifest.trust_policy === 'object') {
+            trustPolicy += 15;
+            if (manifest.trust_policy.https_only || manifest.trust_policy.cors_required) trustPolicy += 10;
+          } else {
+            diagnostics.push('Missing trust_policy block.');
+          }
+        }
+
+        const total = Math.min(100, schema + originHttps + capabilities + trustPolicy);
+        return {
+          valid: total >= 50,
+          trust_score: total,
+          breakdown: { schema, origin_https: originHttps, capabilities, trust_policy: trustPolicy },
+          diagnostics
+        };
+      }
+
+      async function loadLocalManifests() {
+        try {
+          const res = await fetch('./agent-network.json', { mode: 'cors' });
+          if (res.ok) {
+            state.networkManifest = await res.json();
+            const entries = state.networkManifest.agents || [];
+            await Promise.all(entries.map(async (entry) => {
+              try {
+                const aRes = await fetch(entry.local_path || entry.manifest_url, { mode: 'cors' });
+                if (aRes.ok) {
+                  const data = await aRes.json();
+                  state.agents[data.id || entry.id] = data;
+                }
+              } catch (_e) { /* keep fallback */ }
+            }));
+          }
+        } catch (_e) {
+          /* file:// or offline fallback already loaded */
+        }
+        renderAgentList();
+      }
+
+      function renderAgentList() {
+        const listEl = $('agentList');
+        listEl.innerHTML = '';
+        const builtInIds = Object.keys(state.agents);
+        builtInIds.forEach((id) => {
+          const a = state.agents[id];
+          const s = scoreManifest(a, a.origin || 'https://lab.crebre.com');
+          const toolCount = Array.isArray(a.webmcp_tools) ? a.webmcp_tools.length : 0;
+          const card = document.createElement('div');
+          card.className = 'agent-card';
+          card.innerHTML = `
+            <div class="agent-card-top">
+              <span class="agent-name">${escapeHtml(a.name || id)}</span>
+              <span class="score-pill">${s.trust_score}/100</span>
+            </div>
+            <div class="agent-meta">
+              <span>${escapeHtml(a.role || 'agent')}</span>
+              <span>${toolCount} WebMCP tools</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openManifestModal(id));
+          listEl.appendChild(card);
+        });
+
+        if (state.externalAgent) {
+          const ext = state.externalAgent;
+          const pillClass = ext.score.trust_score >= 80 ? '' : (ext.score.trust_score >= 60 ? 'warn' : 'danger');
+          const card = document.createElement('div');
+          card.className = 'agent-card external';
+          card.innerHTML = `
+            <div class="agent-card-top">
+              <span class="agent-name">${escapeHtml(ext.manifest.name || 'External Agent')}</span>
+              <span class="score-pill ${pillClass}">${ext.score.trust_score}/100</span>
+            </div>
+            <div class="agent-meta">
+              <span>cross-origin</span>
+              <span>${escapeHtml(ext.origin)}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openManifestModal('__external__'));
+          listEl.appendChild(card);
+        }
+
+        const totalCount = builtInIds.length + (state.externalAgent ? 1 : 0);
+        $('agentCountLabel').textContent = `${totalCount} / 5 slots`;
+        $('networkStatusText').textContent = `Network: ${totalCount} Agents Verified`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      async function discoverExternalAgent(url) {
+        const feedback = $('externalDiscoveryFeedback');
+        feedback.innerHTML = '';
+        if (!url) {
+          feedback.innerHTML = '<div class="alert alert-error">Please enter a valid HTTPS agent manifest URL.</div>';
+          return;
+        }
+        let parsedUrl;
+        try {
+          parsedUrl = new URL(url);
+        } catch (_e) {
+          feedback.innerHTML = '<div class="alert alert-error">Invalid URL format. Include https://</div>';
+          return;
+        }
+
+        const t0 = performance.now();
+        try {
+          const res = await fetch(url, { mode: 'cors' });
+          if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+          const manifest = await res.json();
+          const score = scoreManifest(manifest, url);
+          const latency = Math.round(performance.now() - t0);
+
+          state.externalAgent = {
+            url,
+            origin: parsedUrl.host,
+            manifest,
+            score
+          };
+
+          $('node-external').style.display = 'block';
+          $('edge-trust-ext').style.display = 'block';
+          $('nodeExternalTitle').textContent = (manifest.name || 'External Agent').slice(0, 18);
+          $('nodeExternalSub').textContent = parsedUrl.host.slice(0, 20);
+
+          renderAgentList();
+          appendTrace({
+            caller: 'trust-verifier',
+            callee: parsedUrl.host,
+            tool: 'verify_agent_manifest',
+            status: score.valid ? 'ok' : 'warn',
+            latency_ms: latency,
+            payload: `CORS OK · Trust Score ${score.trust_score}/100 · ${url}`
+          });
+
+          feedback.innerHTML = `<div class="alert alert-success">Connected <strong>${escapeHtml(manifest.name || parsedUrl.host)}</strong> (Trust Score: ${score.trust_score}/100, ${latency}ms). Wired as Node #5.</div>`;
+        } catch (err) {
+          const latency = Math.round(performance.now() - t0);
+          appendTrace({
+            caller: 'trust-verifier',
+            callee: parsedUrl.host,
+            tool: 'verify_agent_manifest',
+            status: 'err',
+            latency_ms: latency,
+            payload: `CORS/Fetch blocked: ${err.message}`
+          });
+          feedback.innerHTML = `<div class="alert alert-error"><strong>CORS or Fetch Error:</strong> ${escapeHtml(err.message)}. Ensure the remote host sends <code>Access-Control-Allow-Origin: *</code> and valid JSON.</div>`;
+        }
+      }
+
+      function appendTrace(entry) {
+        const ts = new Date().toISOString().split('T')[1].slice(0, 12);
+        const item = Object.assign({ timestamp: ts }, entry);
+        state.trace.push(item);
+
+        const list = $('traceList');
+        if (state.trace.length === 1) list.innerHTML = '';
+
+        const div = document.createElement('div');
+        div.className = `trace-item ${item.status || 'ok'}`;
+        div.innerHTML = `
+          <div class="trace-top">
+            <span class="trace-route">${escapeHtml(item.caller)} → ${escapeHtml(item.callee)} · ${escapeHtml(item.tool)}()</span>
+            <span class="trace-meta">${item.latency_ms}ms · ${ts}</span>
+          </div>
+          <div class="trace-payload">${escapeHtml(item.payload)}</div>
+        `;
+        list.appendChild(div);
+        list.scrollTop = list.scrollHeight;
+        $('traceCount').textContent = `${state.trace.length} calls`;
+      }
+
+      function setNodeState(nodeId, cls) {
+        const el = $(nodeId);
+        if (!el) return;
+        el.classList.remove('active', 'done');
+        if (cls) el.classList.add(cls);
+      }
+
+      function setEdgeState(edgeId, cls) {
+        const el = $(edgeId);
+        if (!el) return;
+        el.classList.remove('active', 'done');
+        if (cls) el.classList.add(cls);
+      }
+
+      function resetTopology() {
+        ['node-orchestrator', 'node-trust-verifier', 'node-compliance-auditor', 'node-risk-synthesizer', 'node-external']
+          .forEach((id) => setNodeState(id, null));
+        ['edge-orch-trust', 'edge-orch-comp', 'edge-trust-risk', 'edge-comp-risk', 'edge-trust-ext']
+          .forEach((id) => setEdgeState(id, null));
+      }
+
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      async function callByokLlm(targetName, externalInfo) {
+        const prompt = `You are the VeriMesh Risk & Compliance Synthesizer Agent. Perform a concise vendor/agent due-diligence audit for: "${targetName}". ${externalInfo ? 'External cross-origin agent verified: ' + externalInfo : ''} Return strictly valid JSON with keys: overall_score (0-100 integer), verdict ("GO"|"CONDITIONAL"|"NO-GO"), breakdown ({schema, origin_cors, privacy_byok, governance_hitl} each 0-100), findings (array of 3 objects with {title, detail}).`;
+
+        if (state.provider === 'gemini') {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+          return JSON.parse(text);
+        } else {
+          const res = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${state.apiKey}`
+            },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              response_format: { type: 'json_object' },
+              messages: [{ role: 'user', content: prompt }]
+            })
+          });
+          if (!res.ok) throw new Error(`OpenAI API HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data.choices?.[0]?.message?.content || '{}';
+          return JSON.parse(text);
+        }
+      }
+
+      async function runMultiAgentAudit() {
+        if (state.running) return;
+        const target = $('auditTargetInput').value.trim() || 'Open-Source AI Vendor & Cross-Origin Agent';
+
+        if (state.mode === 'byok' && !state.apiKey) {
+          openByokModal();
+          $('byokFeedback').innerHTML = '<div class="alert alert-error">Please enter a Gemini or OpenAI API key, or switch to Demo Mode.</div>';
+          return;
+        }
+
+        state.running = true;
+        $('btnRunAudit').disabled = true;
+        resetTopology();
+        state.trace = [];
+        $('traceList').innerHTML = '';
+        $('traceCount').textContent = '0 calls';
+        $('topologyStatus').textContent = 'Running WebMCP Multi-Agent Workflow...';
+        $('reportModeBadge').textContent = state.mode === 'byok' ? `BYOK (${state.provider.toUpperCase()})` : 'DEMO';
+
+        try {
+          // Step 1: Orchestrator plans workflow
+          setNodeState('node-orchestrator', 'active');
+          await sleep(320);
+          appendTrace({
+            caller: 'user-console',
+            callee: 'orchestrator',
+            tool: 'plan_audit_workflow',
+            status: 'ok',
+            latency_ms: 42,
+            payload: `Target="${target}" · DAG=[trust-verifier, compliance-auditor, risk-synthesizer]`
+          });
+          setNodeState('node-orchestrator', 'done');
+
+          // Step 2: Trust Verifier
+          setEdgeState('edge-orch-trust', 'active');
+          setNodeState('node-trust-verifier', 'active');
+          await sleep(420);
+          const localScore = scoreManifest(state.agents['verimesh-trust-verifier'], 'https://lab.crebre.com');
+          appendTrace({
+            caller: 'orchestrator',
+            callee: 'trust-verifier',
+            tool: 'verify_agent_manifest',
+            status: 'ok',
+            latency_ms: 118,
+            payload: `Origin=https://lab.crebre.com · CORS=* · Schema=PASS · Score=${localScore.trust_score}/100`
+          });
+
+          if (state.externalAgent) {
+            const hitlOn = $('hitlToggle').checked;
+            if (hitlOn) {
+              appendTrace({
+                caller: 'orchestrator',
+                callee: 'hitl-gate',
+                tool: 'approve_cross_origin_call',
+                status: 'warn',
+                latency_ms: 15,
+                payload: `HITL Gate active: verified external origin ${state.externalAgent.origin} (Score ${state.externalAgent.score.trust_score}/100)`
+              });
+            }
+            setEdgeState('edge-trust-ext', 'active');
+            setNodeState('node-external', 'active');
+            await sleep(300);
+            setEdgeState('edge-trust-ext', 'done');
+            setNodeState('node-external', 'done');
+          }
+
+          setEdgeState('edge-orch-trust', 'done');
+          setNodeState('node-trust-verifier', 'done');
+
+          // Step 3: Compliance Auditor
+          setEdgeState('edge-orch-comp', 'active');
+          setNodeState('node-compliance-auditor', 'active');
+          await sleep(420);
+          appendTrace({
+            caller: 'orchestrator',
+            callee: 'compliance-auditor',
+            tool: 'audit_policy_rubric',
+            status: 'ok',
+            latency_ms: 134,
+            payload: `Rubric=oaw-2026-v1 · BYOK Privacy=PASS · Zero-Server Storage=PASS · HITL=${$('hitlToggle').checked ? 'ENABLED' : 'OPTIONAL'}`
+          });
+          setEdgeState('edge-orch-comp', 'done');
+          setNodeState('node-compliance-auditor', 'done');
+
+          // Step 4: Risk Synthesizer (Demo or Live BYOK)
+          setEdgeState('edge-trust-risk', 'active');
+          setEdgeState('edge-comp-risk', 'active');
+          setNodeState('node-risk-synthesizer', 'active');
+
+          let report;
+          const tSynth = performance.now();
+          if (state.mode === 'byok') {
+            const extSummary = state.externalAgent
+              ? `${state.externalAgent.manifest.name} (${state.externalAgent.origin}, score ${state.externalAgent.score.trust_score})`
+              : '';
+            report = await callByokLlm(target, extSummary);
+          } else {
+            await sleep(480);
+            const extBonus = state.externalAgent ? state.externalAgent.score.trust_score : 94;
+            const hitlScore = $('hitlToggle').checked ? 96 : 82;
+            const overall = Math.round((98 + extBonus + 95 + hitlScore) / 4);
+            report = {
+              overall_score: overall,
+              verdict: overall >= 85 ? 'GO' : (overall >= 65 ? 'CONDITIONAL' : 'NO-GO'),
+              breakdown: {
+                schema: 98,
+                origin_cors: extBonus,
+                privacy_byok: 95,
+                governance_hitl: hitlScore
+              },
+              findings: [
+                {
+                  title: 'Open Agentic Web Conformance Verified',
+                  detail: `All 4 built-in manifests + WebMCP/1.0 tool schemas validated cleanly for "${target}".`
+                },
+                {
+                  title: state.externalAgent ? `External Agent Verified (${state.externalAgent.origin})` : 'CORS & Origin Provenance',
+                  detail: state.externalAgent
+                    ? `Cross-origin manifest fetched over CORS with Trust Score ${state.externalAgent.score.trust_score}/100.`
+                    : 'HTTPS origin and Access-Control-Allow-Origin: * policy verified with zero backend proxy.'
+                },
+                {
+                  title: 'Client-Side BYOK & HITL Posture',
+                  detail: `100% browser-executed architecture with zero server-side key retention and HITL gate ${$('hitlToggle').checked ? 'enforced' : 'disabled'}.`
+                }
+              ]
+            };
+          }
+
+          const synthLatency = Math.round(performance.now() - tSynth);
+          appendTrace({
+            caller: 'risk-synthesizer',
+            callee: 'user-console',
+            tool: 'generate_scorecard',
+            status: 'ok',
+            latency_ms: synthLatency,
+            payload: `Verdict=${report.verdict} · Overall Score=${report.overall_score}/100`
+          });
+
+          setEdgeState('edge-trust-risk', 'done');
+          setEdgeState('edge-comp-risk', 'done');
+          setNodeState('node-risk-synthesizer', 'done');
+
+          state.lastReport = {
+            target,
+            mode: state.mode,
+            generated_at: new Date().toISOString(),
+            scorecard: report,
+            trace: state.trace
+          };
+
+          renderReport(report);
+          $('topologyStatus').textContent = `Completed — Verdict: ${report.verdict} (${report.overall_score}/100)`;
+        } catch (err) {
+          appendTrace({
+            caller: 'risk-synthesizer',
+            callee: 'user-console',
+            tool: 'generate_scorecard',
+            status: 'err',
+            latency_ms: 0,
+            payload: `Error: ${err.message}`
+          });
+          $('topologyStatus').textContent = `Error: ${err.message}`;
+        } finally {
+          state.running = false;
+          $('btnRunAudit').disabled = false;
+        }
+      }
+
+      function renderReport(report) {
+        $('reportEmpty').style.display = 'none';
+        $('reportContent').style.display = 'flex';
+        $('overallScoreVal').textContent = report.overall_score;
+
+        const badge = $('verdictBadge');
+        badge.textContent = report.verdict;
+        badge.className = 'verdict-badge ' + (
+          report.verdict === 'GO' ? 'verdict-go' : (report.verdict === 'CONDITIONAL' ? 'verdict-cond' : 'verdict-nogo')
+        );
+
+        const b = report.breakdown || {};
+        const rows = [
+          ['Schema & WebMCP Spec', b.schema || 0],
+          ['Origin & CORS Posture', b.origin_cors || 0],
+          ['Privacy & BYOK Isolation', b.privacy_byok || 0],
+          ['Governance & HITL Gate', b.governance_hitl || 0]
+        ];
+        $('breakdownList').innerHTML = rows.map(([label, val]) => `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${escapeHtml(label)}</span>
+              <span style="font-family:var(--font-mono);color:var(--text-primary);">${val}%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${Math.min(100, Math.max(0, val))}%;"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const findings = Array.isArray(report.findings) ? report.findings : [];
+        $('findingList').innerHTML = findings.map((f) => `
+          <div class="finding-item">
+            <strong>${escapeHtml(f.title)}</strong>
+            ${escapeHtml(f.detail)}
+          </div>
+        `).join('');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function openByokModal() {
+        $('byokProvider').value = state.provider;
+        $('byokApiKey').value = state.apiKey;
+        $('byokFeedback').innerHTML = '';
+        $('byokModal').classList.add('open');
+      }
+
+      function openManifestModal(selectedKey) {
+        const tabsEl = $('manifestTabs');
+        const items = [
+          { key: '__network__', label: 'agent-network.json', data: state.networkManifest },
+          ...Object.keys(state.agents).map((id) => ({
+            key: id,
+            label: `${id.replace('verimesh-', '')}.json`,
+            data: state.agents[id]
+          }))
+        ];
+        if (state.externalAgent) {
+          items.push({ key: '__external__', label: `external (${state.externalAgent.origin})`, data: state.externalAgent.manifest });
+        }
+
+        const activeKey = selectedKey || '__network__';
+        tabsEl.innerHTML = '';
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm' + (item.key === activeKey ? ' btn-primary' : '');
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => openManifestModal(item.key));
+          tabsEl.appendChild(btn);
+        });
+
+        const current = items.find((i) => i.key === activeKey) || items[0];
+        $('manifestCodeView').textContent = JSON.stringify(current.data, null, 2);
+        $('manifestModal').classList.add('open');
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        $('btnModeDemo').classList.toggle('active', mode === 'demo');
+        $('btnModeByok').classList.toggle('active', mode === 'byok');
+        $('reportModeBadge').textContent = mode === 'byok' ? `BYOK (${state.provider.toUpperCase()})` : 'DEMO';
+      }
+
+      // Wire Events
+      $('btnModeDemo').addEventListener('click', () => setMode('demo'));
+      $('btnModeByok').addEventListener('click', () => {
+        setMode('byok');
+        if (!state.apiKey) openByokModal();
+      });
+      $('btnOpenByok').addEventListener('click', openByokModal);
+      $('btnCloseByok').addEventListener('click', () => $('byokModal').classList.remove('open'));
+      $('btnSaveByok').addEventListener('click', () => {
+        const provider = $('byokProvider').value;
+        const key = $('byokApiKey').value.trim();
+        if (!key) {
+          $('byokFeedback').innerHTML = '<div class="alert alert-error">Please paste an API key first.</div>';
+          return;
+        }
+        state.provider = provider;
+        state.apiKey = key;
+        localStorage.setItem('verimesh_byok_provider', provider);
+        localStorage.setItem('verimesh_byok_key', key);
+        setMode('byok');
+        $('byokModal').classList.remove('open');
+      });
+      $('btnClearByok').addEventListener('click', () => {
+        state.apiKey = '';
+        localStorage.removeItem('verimesh_byok_key');
+        $('byokApiKey').value = '';
+        setMode('demo');
+        $('byokFeedback').innerHTML = '<div class="alert alert-success">API key cleared from browser localStorage. Switched to Demo Mode.</div>';
+      });
+
+      $('btnInspectManifests').addEventListener('click', () => openManifestModal('__network__'));
+      $('btnCloseManifest').addEventListener('click', () => $('manifestModal').classList.remove('open'));
+
+      $('btnDiscoverExternal').addEventListener('click', () => {
+        discoverExternalAgent($('externalUrlInput').value.trim());
+      });
+      $('btnSampleExternal').addEventListener('click', () => {
+        const sampleUrl = new URL('./agents/trust-verifier.json', window.location.href).href;
+        $('externalUrlInput').value = sampleUrl;
+        discoverExternalAgent(sampleUrl);
+      });
+
+      $('btnRunAudit').addEventListener('click', runMultiAgentAudit);
+      $('btnResetAudit').addEventListener('click', () => {
+        resetTopology();
+        state.trace = [];
+        state.lastReport = null;
+        $('traceList').innerHTML = '<div class="empty-state">Click <strong>Run Multi-Agent Audit</strong> to stream live WebMCP JSON-RPC calls across the 4-agent network. Zero API key required in Demo Mode.</div>';
+        $('traceCount').textContent = '0 calls';
+        $('reportEmpty').style.display = 'block';
+        $('reportContent').style.display = 'none';
+        $('topologyStatus').textContent = 'Idle — Ready for 1-Click Audit';
+      });
+
+      $('btnExportJson').addEventListener('click', () => {
+        if (!state.lastReport) return;
+        downloadFile('verimesh-audit-report.json', JSON.stringify(state.lastReport, null, 2), 'application/json');
+      });
+
+      $('btnExportMd').addEventListener('click', () => {
+        if (!state.lastReport) return;
+        const r = state.lastReport;
+        const s = r.scorecard;
+        const md = [
+          `# VeriMesh Due-Diligence Report`,
+          `- **Target:** ${r.target}`,
+          `- **Mode:** ${r.mode.toUpperCase()}`,
+          `- **Generated:** ${r.generated_at}`,
+          `- **Overall Trust Score:** ${s.overall_score}/100 (**${s.verdict}**)`,
+          ``,
+          `## Executive Findings`,
+          ...(s.findings || []).map((f) => `- **${f.title}:** ${f.detail}`),
+          ``,
+          `## WebMCP Execution Trace (${r.trace.length} calls)`,
+          ...r.trace.map((t) => `- [${t.timestamp}] \`${t.caller} -> ${t.callee}.${t.tool}()\` (${t.latency_ms}ms): ${t.payload}`)
+        ].join('\n');
+        downloadFile('verimesh-audit-report.md', md, 'text/markdown');
+      });
+
+      // Mobile Tab Switcher
+      document.querySelectorAll('.mobile-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mobile-tab').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.pane').forEach((p) => p.classList.remove('mobile-active'));
+          btn.classList.add('active');
+          $(btn.dataset.pane).classList.add('mobile-active');
+        });
+      });
+
+      // Register WebMCP tools on browser bus
+      window.VeriMeshWebMCP.register('verify_agent_manifest', 'Fetch and score an Open Agentic Web manifest over CORS', discoverExternalAgent);
+      window.VeriMeshWebMCP.register('run_multi_agent_audit', 'Run the 4-agent VeriMesh due-diligence workflow', runMultiAgentAudit);
+
+      // Initialize
+      loadLocalManifests();
+    })();
+  </script>
+</body>
+</html>

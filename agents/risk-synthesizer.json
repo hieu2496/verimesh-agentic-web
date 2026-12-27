@@ -1,0 +1,65 @@
+{
+  "$schema": "https://agentic-web.org/schemas/agent-manifest.v1.json",
+  "spec_version": "worldwide-agentic-web-mvp-1.0",
+  "id": "verimesh-risk-synthesizer",
+  "name": "Risk & Scorecard Synthesizer Agent",
+  "version": "1.0.0",
+  "role": "risk_synthesizer",
+  "origin": "https://lab.crebre.com",
+  "endpoint": "https://lab.crebre.com/verimesh/#agent=verimesh-risk-synthesizer",
+  "description": "Synthesizes structured telemetry from Trust Verifier, Compliance Auditor, and optional External Agents into an executive Go / Conditional / No-Go Due-Diligence Scorecard.",
+  "capabilities": [
+    "risk_aggregation",
+    "executive_scorecard_generation",
+    "json_report_export",
+    "markdown_report_export"
+  ],
+  "webmcp_tools": [
+    {
+      "name": "generate_scorecard",
+      "description": "Computes final weighted Trust & Compliance verdict (GO, CONDITIONAL, NO-GO) and executive summary.",
+      "input_schema": {
+        "type": "object",
+        "required": ["trust_result", "compliance_result"],
+        "properties": {
+          "trust_result": { "type": "object" },
+          "compliance_result": { "type": "object" },
+          "external_agent_result": { "type": "object" }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "overall_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "verdict": { "type": "string", "enum": ["GO", "CONDITIONAL", "NO-GO"] },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "export_audit_report",
+      "description": "Packages the full scorecard and WebMCP execution trace into downloadable JSON.",
+      "input_schema": {
+        "type": "object",
+        "required": ["scorecard", "trace"],
+        "properties": {
+          "scorecard": { "type": "object" },
+          "trace": { "type": "array", "items": { "type": "object" } }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "filename": { "type": "string" },
+          "mime_type": { "type": "string" }
+        }
+      }
+    }
+  ],
+  "trust_policy": {
+    "cors_required": true,
+    "https_only": true,
+    "data_retention": "zero-server-storage",
+    "human_in_the_loop": false
+  }
+}

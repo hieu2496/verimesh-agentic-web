@@ -1,0 +1,62 @@
+{
+  "$schema": "https://agentic-web.org/schemas/agent-manifest.v1.json",
+  "spec_version": "worldwide-agentic-web-mvp-1.0",
+  "id": "verimesh-compliance-auditor",
+  "name": "Compliance & Policy Auditor Agent",
+  "version": "1.0.0",
+  "role": "compliance_auditor",
+  "origin": "https://lab.crebre.com",
+  "endpoint": "https://lab.crebre.com/verimesh/#agent=verimesh-compliance-auditor",
+  "description": "Audits vendor and open web agent disclosures against transparent AI governance rubrics: BYOK privacy posture, data residency, WebMCP openness, and HITL safety controls.",
+  "capabilities": [
+    "policy_rubric_evaluation",
+    "privacy_posture_audit",
+    "open_standards_check",
+    "compliance_gap_detection"
+  ],
+  "webmcp_tools": [
+    {
+      "name": "audit_policy_rubric",
+      "description": "Scores a vendor or agent manifest against the 4-pillar Open Agentic Web Compliance Rubric.",
+      "input_schema": {
+        "type": "object",
+        "required": ["target_profile"],
+        "properties": {
+          "target_profile": { "type": "object" },
+          "rubric_version": { "type": "string", "default": "oaw-2026-v1" }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "compliance_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "pillars": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    },
+    {
+      "name": "flag_compliance_gaps",
+      "description": "Identifies missing disclosures, unverified origins, or privacy risks with remediation steps.",
+      "input_schema": {
+        "type": "object",
+        "required": ["audit_findings"],
+        "properties": {
+          "audit_findings": { "type": "array", "items": { "type": "object" } }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "gaps": { "type": "array", "items": { "type": "object" } },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] }
+        }
+      }
+    }
+  ],
+  "trust_policy": {
+    "cors_required": true,
+    "https_only": true,
+    "data_retention": "zero-server-storage",
+    "human_in_the_loop": false
+  }
+}
